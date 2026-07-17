@@ -35,7 +35,28 @@ case "$cmd" in
     echo "== 邮箱 =="; grep -rnE "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" "$dir" && hits=1 || echo "  clean"
     echo "== UUID/疑似密钥 =="; grep -rnE "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}|[A-Za-z0-9_-]{32,}" "$dir" && hits=1 || echo "  clean"
     for n in ${INTERNAL_NAMES:-}; do echo "== 内部名 $n =="; grep -rn "$n" "$dir" && hits=1 || echo "  clean"; done
-    [ "$hits" = 0 ] && echo "AUDIT: ✓ 无可疑" || echo "AUDIT: ⚠️ 有命中——Agent 逐条人判，泄漏则修后重扫，未过不 push"
+    echo "== AGPL 来源疑似（拷来的 Trellis/CCB seed 原文）=="; grep -rnE "Thinking Guides|didn't think of that|30 minutes of thinking|Most bugs and tech debt" "$dir" && hits=1 || echo "  clean"
+    [ "$hits" = 0 ] && echo "AUDIT: ✓ 无可疑" || echo "AUDIT: ⚠️ 有命中——Agent 逐条人判（隐私/许可证来源），泄漏则修后重扫，未过不 push"
     exit 0 ;;
+  verify-placeholders)
+    dir="${1:?给目录}"; mode="${2:?instance|arbor}"
+    if [ "$mode" = instance ]; then
+      grep -rnE "<REPO_ROOT>|<project>|<HOME>" "$dir" && { echo "✗ 实例侧残留占位——特化不完整，不可写入"; exit 1; } || echo "✓ 无残留占位"
+    else
+      _need INSTANCE_ABS PROJECT
+      grep -rnE "$INSTANCE_ABS|\\b$PROJECT\\b|$HOME" "$dir" && { echo "✗ Arbor 侧残留具体值——泛化不完整，不可 push"; exit 1; } || echo "✓ 无残留具体值"
+    fi ;;
+  status)
+    _need ARBOR_ROOT INSTANCE_ROOT INSTANCE_ABS PROJECT
+    echo "两侧差异（对实例 guide 泛化后 diff Arbor overlay；仅列不同/仅一侧有的文件）:"
+    cd "$INSTANCE_ROOT/.trellis/spec/guides" 2>/dev/null || { echo "无实例 guides"; exit 1; }
+    find . -name '*.md' | sed 's#^\./##' | while read rel; do
+      a="$ARBOR_ROOT/overlay/spec/guides/$rel"
+      [ -f "$a" ] || { echo "  [仅实例] $rel"; continue; }
+      gen=$(sed -e "s#$INSTANCE_ABS#<REPO_ROOT>#g" -e "s/\\b$PROJECT\\b/<project>/g" -e "s#$HOME#<HOME>#g" "$rel")
+      diff -q <(printf '%s' "$gen") "$a" >/dev/null 2>&1 || echo "  [差异] $rel"
+    done
+    (cd "$ARBOR_ROOT/overlay/spec/guides" && find . -name '*.md' | sed 's#^\./##' | while read rel; do [ -f "$INSTANCE_ROOT/.trellis/spec/guides/$rel" ] || echo "  [仅 Arbor] $rel"; done)
+    ;;
   *) echo "usage: sync.sh {generalize|specialize|audit} ..." >&2; exit 2 ;;
 esac

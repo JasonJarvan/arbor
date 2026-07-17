@@ -25,11 +25,32 @@ Arbor（泛化模板，占位 `<REPO_ROOT>`/`<project>`）与实例仓（具体�
 2. **冲突调解**：`diff` staged-特化 vs 实例当前 guide。实例可能有本地定制——**意图级三方合并**，真冲突列给用户定，别盖掉本地定制。
 3. **落定**：给用户看 diff → 批准后写入实例 → `hgit add -f + commit`。
 
+## Skill 还必须做（超出"双向+去隐私+解冲突"的补充职责）
+
+**发现 / 状态**
+- **diff-first**：先 `hgit -C $INSTANCE_ROOT diff` / Arbor 侧 `git log` 找**本轮真改动**的文件，别全量盲扫。
+- **status 先行**：动手前 `sync.sh status` 出"两侧差异表"（增/删/改、哪侧领先），让用户先看清 push/pull 的影响。
+
+**门禁（push 前，阻断，全过才 push）**
+- **隐私门**：`sync.sh audit`（绝对路径 / 邮箱 / UUID·密钥 / 内部名）。
+- **许可证来源门（关键）**：确认没有 **AGPL 来源文本**（从 Trellis/CCB 出厂文件拷来的 seed/原文）混进 Apache 的 Arbor。`sync.sh audit` 会标可疑 seed 短语；你人判——Arbor 只收**原创**内容。
+- **占位完整性**：push 后 staging **不得残留具体值**（`$INSTANCE_ABS`/`$PROJECT`/`$HOME`）；pull 后实例 **不得残留 `<REPO_ROOT>`/`<project>`/`<HOME>` 占位**（`sync.sh verify-placeholders`）。
+- **实例私有排除**：`.ccb/ccb.config` 具体 agent、Multica IDs/env、workflow.md 里 `<project>` 具体值、`tasks/`、`workspace/`、`.harness-vcs/` —— **永不上推**。
+
+**合并**
+- **带 base 的三方合并**：读/写 `INSTANCE_ROOT/.arbor-sync/manifest`（记上次同步两侧 commit SHA）；两侧都动过同一文件时用 base 做 3-way，别瞎猜。同步成功后更新 manifest。
+- **增/删传播 + 索引**：新增 guide → 加进 Arbor **并更新 `overlay/spec/guides/index.md` 表**；删除要传播。
+
+**校验 / 治理**
+- **同步后一致性检查**：`index.md` / `workflow.md` 指向 guide 的链接、ADR 索引——**不悬空**。
+- **可回滚 + 报告**：实例侧 `hgit` 可退；Arbor 侧普通 commit（**不 force**）。结尾报告：同步了啥 / 去隐私了啥 / 冲突怎么解 / 剩什么。
+- **不碰 `LICENSE`/`NOTICE`**；Arbor commit 用英文、守其规范。
+- **首次 vs 增量**：新实例首次走 `adopt.sh` 全量；之后仅增量。
+
 ## 铁律
 - **绝不盲目覆盖**：两向都先 diff + 意图合并 + 冲突交人。
-- **push 前隐私门必过**：审计有泄漏则中止。
-- 脚本只做 copy+sed；**审计判断 + 冲突调解是你的活**，这就是它是 Skill 不是纯脚本的原因。
-- 只同步 guide 内容；实例特有的 `.ccb/ccb.config`、Multica env、workflow.md 里的 `<project>` 具体值**不上推**（那是实例私有）。
+- **push 前三门必过**（隐私 + 许可证来源 + 占位完整性），任一不过则中止。
+- 脚本只做 copy+sed+扫描；**审计裁定 + 冲突调解 + 增删/索引判断是你（Agent）的活**——这就是它是 Skill 不是纯脚本的原因。
 - 主流向是 push（实例=实验田→泛化上模板）；pull 用于模板收到外部贡献时。
 
 ## 长期更省心
