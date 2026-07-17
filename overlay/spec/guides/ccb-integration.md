@@ -19,6 +19,22 @@
 - **级间交办 = CCB `ask <agent>`**：结果**自动回投**发起方对话轮（`CCB_REPLY from=... status=completed`），**不需人带话**。
 - 多实例：agent 名唯一、role 可复用 → 1 RootOrche + N SubOrche + M Impler（`[windows]` 配或 `ccb agent add`；`ccb loop capacity` 按 role 伸缩）。
 
+## CCB 原生 Role vs L1–L4（两个正交轴，别混）
+
+- **L1–L4 = 编排层级/权限轴（纵向）**：agent 在指挥链的**位置**——谁派谁、谁对 human、谁跑 TDD、谁过 HITL。定义**协作协议 + 跑哪些 steps**。是本 harness（CodeTeam 方法论）的约定。
+- **CCB 原生 Role（Agent Roles Spec / Role Pack）= 专才/能力轴（横向）**：agent **会什么**——打包 skill+memory+tool 的可移植专才包，投射到 agent 上。定义**领域能力**，install 一次可复用。
+- **正交、可叠加**：一个 agent = 层级 × 专才。例：`impler1:claude` 挂 `frontend_engineer` = "会前端的 L2 Impler"。
+
+| CCB 原生 Role | 是什么 | 常配到哪一 L 层 |
+|---|---|---|
+| `su_ccb` | 需求分析/规划/派发/评审门/归档/恢复 工作流操作 | **L4 RootOrche / L3 SubOrche**（编排能力包） |
+| `archi` | 架构评审/边界/耦合/可维护性风险门 | **L2/L3 reviewer**；喂 HITL / challenge-before-ack 门 |
+| `frontend_engineer` / `mobile_app_engineer` | 领域实现专才 | **L2 Impler**（专才实现者） |
+| `ccb_self` | CCB 自维护/配置/诊断/守护恢复 | **跨层 meta**（harness 自省，非某一层；≈ trellis-meta 定位） |
+| `mother` | 角色创建/来源审计/蓝图/规范合规 | **跨层 meta**（造/管 Role 本身） |
+
+**一句话区别**：**L1–L4 管"你在指挥链哪层、按什么协议协作"；CCB Role 管"你带什么专才技能包"。** 落地：给某一 L 层的 CCB agent 挂一个 Role Pack（`ccb roles add agentroles.<role>:<provider>` 或配 `agentroles.<role>:<provider>` 到 `[windows]` 叶子）。
+
 ## 路由规则（对齐 durable 定义）
 - **瞬态 chatter**（ack/状态/催活/即时结论）→ **CCB `ask`**（全自动，其 `messages.jsonl` 即够）。
 - **durable 承诺**（映射 EVE / 决策 / 计划 / 晋升 / 改 scope 的 delivery）→ **从 `ask` 升级为写 sendbox 信 + HITL 落定前确认**。

@@ -1,6 +1,10 @@
 # StrongerTrellis
 
-> **专为超长程 Coding 任务设计的更强的 Trellis。**
+> **A stronger agent harness for ultra-long-horizon coding — with a visible multi-agent TUI workspace.**
+>
+> 专为超长程 Coding 任务设计的更强 agent harness，带可见的多代理 TUI 工作区。
+>
+> 血统 / lineage：**[Trellis](https://www.npmjs.com/package/@mindfoldhq/trellis)**（工作流引擎）× **CodeTeam 方法论**（everclaw HarnessStack 纪律层）× **[CCB](https://www.npmjs.com/package/@seemseam/ccb)**（可见多代理运行时）。
 
 StrongerTrellis 把三样东西合成一套能扛**超长程编码**的 harness：
 
