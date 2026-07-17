@@ -25,7 +25,7 @@ bash /path/to/Arbor/adopt.sh
 4. **CCB 多代理运行时**（可选，`npm i -g @seemseam/ccb`）：把 `overlay/ccb-templates/ccb.config.example` 拷成 `.ccb/ccb.config`（映射 L1–L4，一 agent 一窗），`ccb config validate` → `ccb` 启动。⚠️**安全**：跑会改代码的 impler 于真实仓前，先确认放行范围或用 `ccb -s`；三层分工与用法见 `guides/ccb-integration.md`。不做多 agent 则跳过。
 5. 重启 AI session。
 
-## 适配面（替换 everclaw/everme worked-example）
+## 适配面（替换 一个内部仓 worked-example）
 | 占位 | 换成 |
 |---|---|
 | `<REPO_ROOT>` | 你仓库绝对路径（sendbox read_first 需绝对路径）|

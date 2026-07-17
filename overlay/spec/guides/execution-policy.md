@@ -1,6 +1,6 @@
 # Execution Policy & Skip Discipline（<project>，吸纳自 HarnessStack）
 
-> Trellis workflow.md 各步的执行门控与跳过纪律。吸纳自 everclaw HarnessStack § Execution Policy / Skip Mechanism / Lane Tiering。详案 `.work_context/trellis-harnessstack-absorption/proposal.md`。
+> Trellis workflow.md 各步的执行门控与跳过纪律。吸纳自 HarnessStack § Execution Policy / Skip Mechanism / Lane Tiering。详案 `.work_context/trellis-harnessstack-absorption/proposal.md`。
 
 ## 四级门控（每步一个 policy）
 

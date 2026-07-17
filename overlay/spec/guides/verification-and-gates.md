@@ -1,6 +1,6 @@
 # Verification Topology & Merge Gates（<project>）
 
-> 吸纳自 everclaw HarnessStack § Verification Topology / Merge Gates / Full-lane smoke gate。详案 proposal #6/S4/#9/N3/N12。
+> 吸纳自 HarnessStack § Verification Topology / Merge Gates / Full-lane smoke gate。详案 proposal #6/S4/#9/N3/N12。
 
 ## 验证 lens（多镜头）
 

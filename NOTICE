@@ -1,0 +1,14 @@
+Arbor
+Copyright 2026 JasonJarvan
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product interoperates with, but does NOT bundle or redistribute, the
+following independently-installed tools, which remain under their own licenses:
+  - Trellis (@mindfoldhq/trellis) — AGPL-3.0-only
+  - CCB (@seemseam/ccb)           — AGPL-3.0-only
+  - codegraph, Multica            — optional, per their own licenses
+
+Arbor invokes these via their CLIs as separate processes; it is an
+interoperability overlay (docs / scripts / config templates), not a
+derivative work of them, and contains none of their source code.

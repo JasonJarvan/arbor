@@ -1,6 +1,6 @@
-# Engineering 方法论簇（persist 提炼自 everclaw RepoMem）
+# Engineering 方法论簇（persist 提炼自 the origin harness RepoMem）
 
-> 从 everclaw `docs/RepoMem/persist/` ~48 篇里提炼的**可泛化工程纪律**（已剥离 hermes/TUI/ink/rpc/raven 产品细节）。每篇标源文件便于溯源。产品特定的 17 篇已丢弃。详案 proposal v6。
+> 从 the origin harness `docs/RepoMem/persist/` ~48 篇里提炼的**可泛化工程纪律**（已剥离 hermes/TUI/ink/rpc/raven 产品细节）。每篇标源文件便于溯源。产品特定的 17 篇已丢弃。详案 proposal v6。
 
 | 簇 | 文件 | 一句话 |
 |---|---|---|

@@ -1,6 +1,6 @@
 # HarnessStack 15-step Pipeline → <project> Trellis 落点
 
-> 回答"HS 的 15 步进哪儿了"。everclaw 是 15 步单一 Pipeline；<project> 是 Trellis 3 阶段（Plan/Execute/Finish）+ 定制层 + guides。逐步对照：
+> 回答"HS 的 15 步进哪儿了"。the origin harness 是 15 步单一 Pipeline；<project> 是 Trellis 3 阶段（Plan/Execute/Finish）+ 定制层 + guides。逐步对照：
 
 | HS 步 | 落点（Trellis 阶段 / guide） | 备注 |
 |---|---|---|

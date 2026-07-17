@@ -1,6 +1,6 @@
 # T1 · LLM / Agent 测试方法论
 
-> 源：`stochastic-llm-tool-choice-testability` · `message-tool-routing-sticky-assumption` · `ec-isolation-via-home-env`（剥离 everclaw MessageTool/bus 细节）。<project> 有 AI agent → 最高价值一簇。
+> 源：`stochastic-llm-tool-choice-testability` · `message-tool-routing-sticky-assumption` · `ec-isolation-via-home-env`（剥离 the origin harness MessageTool/bus 细节）。<project> 有 AI agent → 最高价值一簇。
 
 ## 核心
 

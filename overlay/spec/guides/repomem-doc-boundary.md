@@ -1,6 +1,6 @@
 # RepoMem 层：记忆分层 · 文档边界 · 晋升纪律（<project>）
 
-> 吸纳自 everclaw HarnessStack § Repository Memory Layer / Task Identifier and Document Boundary。<project> 无 OpenSpec、无 codegraph 作真源时的重述见文末。详案 proposal v3.1/v5/v7。
+> 吸纳自 HarnessStack § Repository Memory Layer / Task Identifier and Document Boundary。<project> 无 OpenSpec、无 codegraph 作真源时的重述见文末。详案 proposal v3.1/v5/v7。
 
 ## 三层认知论
 
@@ -14,7 +14,7 @@
 
 ## Per-Task Document Boundary（权威归属表）
 
-<project> doc set 比 everclaw 多，更需要边界表。**各 doc set 回答不同问题，不得互相复述**：
+<project> doc set 比 the origin harness 多，更需要边界表。**各 doc set 回答不同问题，不得互相复述**：
 
 | Doc set | 回答 | 权威于 |
 |---|---|---|
@@ -35,7 +35,7 @@
 
 ## persist 晋升纪律（Hard Rules，无 OpenSpec/codegraph 下重述）
 
-- **不复述契约**：ADR/spec 不得复述 task `prd.md` 验收标准或已在 spec 的约定（原 everclaw「不复述 OpenSpec」的 <project> 版）。
+- **不复述契约**：ADR/spec 不得复述 task `prd.md` 验收标准或已在 spec 的约定（原 the origin harness「不复述 OpenSpec」的 <project> 版）。
 - **不存代码可推的结构事实**：ADR/spec 只写决策/约束/被否方案/**为什么**；符号位置/调用关系/文件结构 = 读代码即得（**用 codegraph `query`/`callers`/`impact` 客观核**）→ 禁写。checklist：见到"某函数在哪/谁调用谁/目录长啥样" → 不进 ADR。
 - 可逆的实现选择、操作性 know-how → 留 task notes 或 `guides/`，**不进 ADR**（ADR 只收三门决策）。
 

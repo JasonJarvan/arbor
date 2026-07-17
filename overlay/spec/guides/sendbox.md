@@ -1,6 +1,6 @@
 # Sendbox：跨 session 定向交办（<project> host 配置 + 信规范）
 
-> 角色间（L4 RootOrche / L3 SubOrche / L2 Impler / L1 subagent）的异步文件交办。操作用 **`sendbox-protocol` skill**（handoff/inherit verbs）；本篇是 <project> 宿主配置 + **信的命名/frontmatter 规范**。吸纳自 everclaw longterm § Cross-Session Sendbox Convention。
+> 角色间（L4 RootOrche / L3 SubOrche / L2 Impler / L1 subagent）的异步文件交办。操作用 **`sendbox-protocol` skill**（handoff/inherit verbs）；本篇是 <project> 宿主配置 + **信的命名/frontmatter 规范**。吸纳自 HarnessStack longterm § Cross-Session Sendbox Convention。
 
 ## 目录结构（`toAgent/` + `toHuman/`）
 ```
@@ -39,7 +39,7 @@ created_in: <来源角色/session>
 - 无 frontmatter 又无单一明确收件人的信 = 畸形。
 
 ## Handoff 信必备正文（交办给执行角色，见 `_TEMPLATE-handoff.md`）
-1. **`read_first`（绝对路径，硬性 N19）**：`/home/<user>/Codes/<project>/.trellis/workflow.md` + 相关 guides + 该任务 `prd.md`（worktree/独立 session 看不到被 exclude 的 harness overlay，相对路径悬空）。
+1. **`read_first`（绝对路径，硬性 N19）**：`<REPO_ROOT>/.trellis/workflow.md` + 相关 guides + 该任务 `prd.md`（worktree/独立 session 看不到被 exclude 的 harness overlay，相对路径悬空）。
 2. **process-completeness（N20）**：遵标准 Pipeline，或逐条声明短路的 step（接收方抄进自己 task 记录）；不得静默省略 TDD/security-scan/HITL。
 3. **任务引用** + Multica issue。
 
