@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trellis <-> Multica sync hook (StrongerTrellis).
+"""Trellis <-> Multica sync hook (Arbor).
 
 一个 Trellis task = 一个 Multica issue；parent/child ↔ L3/L2（父/子 issue）。
 由 .trellis/config.yaml 的 hooks 调用，收 TASK_JSON_PATH：

@@ -1,4 +1,4 @@
-# StrongerTrellis
+# Arbor
 
 > **A stronger agent harness for ultra-long-horizon coding — with a visible multi-agent TUI workspace.**
 >
@@ -6,7 +6,7 @@
 >
 > 血统 / lineage：**[Trellis](https://www.npmjs.com/package/@mindfoldhq/trellis)**（工作流引擎）× **CodeTeam 方法论**（everclaw HarnessStack 纪律层）× **[CCB](https://www.npmjs.com/package/@seemseam/ccb)**（可见多代理运行时）。
 
-StrongerTrellis 把三样东西合成一套能扛**超长程编码**的 harness：
+Arbor 把三样东西合成一套能扛**超长程编码**的 harness：
 
 - **Trellis** —— 工作流引擎（3 阶段 Plan/Execute/Finish、任务系统、breadcrumb）。
 - **CodeTeam 方法论** —— 吸纳自 everclaw HarnessStack 的纪律层：L1–L4 角色分层、显式门控（含 auto-judge/HITL）、记忆分层（RepoMem + ADR + 晋升门 + challenge-before-ack）、多镜头验证、sendbox 语义交办、Dashboard 待办投影、Multica 任务台账。
@@ -20,9 +20,9 @@ StrongerTrellis 把三样东西合成一套能扛**超长程编码**的 harness�
 
 ## 为什么需要它（Trellis 之外多了什么）
 
-Trellis 原生擅长：任务脚手架、per-turn breadcrumb、跨工具对话检索（`trellis mem`）、TDD 模板。但面对**超长程任务**（一个目标跨几十个会话、多个并发子任务、需要审计和回退），会缺几层。StrongerTrellis 补齐：
+Trellis 原生擅长：任务脚手架、per-turn breadcrumb、跨工具对话检索（`trellis mem`）、TDD 模板。但面对**超长程任务**（一个目标跨几十个会话、多个并发子任务、需要审计和回退），会缺几层。Arbor 补齐：
 
-| 能力 | Trellis 原生 | StrongerTrellis 增强 |
+| 能力 | Trellis 原生 | Arbor 增强 |
 |---|---|---|
 | **角色/任务分层 L1–L4** | parent/child + 子代理 | 显式 **RootOrche / SubOrche / Impler / subagent** 四级，各按级别挑 Pipeline steps；生命周期走查（fast 单改 / full 特性 / 超长程并发） |
 | **门控与审计** | 建任务/commit 确认 | 四级 **Execution Policy**（auto / **auto-judge** / ask-first / HITL）+ Skip Bias 轴 + 禁止静默跳过（双机制审计） |
@@ -46,8 +46,8 @@ Trellis 原生擅长：任务脚手架、per-turn breadcrumb、跨工具对话�
 # 1) 在你的仓库初始化 Trellis（选平台）
 trellis init --claude --codex -u <your-name>
 
-# 2) 叠加 StrongerTrellis overlay
-git clone https://gitlab.com/jarvanzhao/StrongerTrellis.git /tmp/st
+# 2) 叠加 Arbor overlay
+git clone https://gitlab.com/jarvanzhao/Arbor.git /tmp/st
 bash /tmp/st/adopt.sh            # 见 ADOPT.md：铺 guides、装 overlay、建本地版本仓、写 .git/info/exclude
 
 # 3) 重启 AI session —— workflow.md 定制层 + guides 即生效

@@ -26,7 +26,7 @@ These guides help you **ask the right questions before coding**.
 | [角色层与任务分层 L1–L4](./roles-and-tiering.md) | L4 RootOrche/L3 SubOrche/L2 Impler/L1 subagent + 各级 steps + 生命周期场景 | 多 session 协作、分解/派活 |
 | [HS 15-step 落点映射](./pipeline-mapping.md) | HarnessStack 15 步 → Trellis 3 阶段/guides 的对照 | 想知道某 HS 步进哪了 |
 | [Sendbox 定向交办](./sendbox.md) | 跨 session 角色交办（read_first 绝对路径 + process-completeness + 生命周期）| RootOrche→Impler 派活、回报（durable） |
-| [CCB 集成](./ccb-integration.md) | 可见多代理运行时（ST 第三支柱）；瞬态 `ask` 自动路由 vs sendbox durable；权限安全 | 多 agent 并发实时协调 |
+| [CCB 集成](./ccb-integration.md) | 可见多代理运行时（Arbor 第三支柱）；瞬态 `ask` 自动路由 vs sendbox durable；权限安全 | 多 agent 并发实时协调 |
 | [Dashboard 待办投影](./dashboard.md) | 跨 session「此刻轮到人做什么」单一视图 | 多 session/待办堆积时 |
 | [Execution Policy & Skip Discipline](./execution-policy.md) | 四级门控 / Skip Bias / 跳过审计 | 判断某步跑/跳、如何记录 |
 | [RepoMem 层：文档边界与晋升](./repomem-doc-boundary.md) | 三层认知论 / 文档边界表 / Pairing Rules / persist 纪律 | 沉淀知识、晋升 ADR、避免复述 |

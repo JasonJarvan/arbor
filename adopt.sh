@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# StrongerTrellis adopt：把 overlay 叠进【当前目录=你的项目仓】。
-# 前置：已 `trellis init`；在项目仓根运行 `bash /path/to/StrongerTrellis/adopt.sh`。
+# Arbor adopt：把 overlay 叠进【当前目录=你的项目仓】。
+# 前置：已 `trellis init`；在项目仓根运行 `bash /path/to/Arbor/adopt.sh`。
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)/overlay"
@@ -27,9 +27,9 @@ echo "→ 铺 CCB 配置示例（可选，不覆盖已存在；用多 agent 才�
 
 echo "→ 写 .git/info/exclude（harness overlay 隐身于产品仓）"
 EXC="$ROOT/.git/info/exclude"
-grep -q "StrongerTrellis overlay" "$EXC" 2>/dev/null || cat >> "$EXC" <<'EOF'
+grep -q "Arbor overlay" "$EXC" 2>/dev/null || cat >> "$EXC" <<'EOF'
 
-# StrongerTrellis overlay — machine-local, never in product repo / branches / push
+# Arbor overlay — machine-local, never in product repo / branches / push
 /.trellis/
 /.mcp.json
 /.codegraph/
@@ -45,7 +45,7 @@ if [ ! -d "$ROOT/.harness-vcs" ]; then
   git --git-dir="$ROOT/.harness-vcs" --work-tree="$ROOT" init -q
   printf '/*\n' > "$ROOT/.harness-vcs/info/exclude"
   git --git-dir="$ROOT/.harness-vcs" --work-tree="$ROOT" add -f .trellis scripts/trellis_multica_sync.py hgit .work_context 2>/dev/null || true
-  git --git-dir="$ROOT/.harness-vcs" --work-tree="$ROOT" -c user.name=harness-local -c user.email=harness@localhost commit -q -m "baseline: StrongerTrellis overlay adopted" || true
+  git --git-dir="$ROOT/.harness-vcs" --work-tree="$ROOT" -c user.name=harness-local -c user.email=harness@localhost commit -q -m "baseline: Arbor overlay adopted" || true
 fi
 
 cat <<'NEXT'

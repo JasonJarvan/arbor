@@ -3,7 +3,7 @@
 
 ## <project> 定制层（本地覆盖 · 读 workflow.md 时以本节为准）
 
-> 由 StrongerTrellis overlay 引入。详规见 `.trellis/spec/guides/`。workflow.md update-safe。
+> 由 Arbor overlay 引入。详规见 `.trellis/spec/guides/`。workflow.md update-safe。
 
 ### 术语消歧
 - Trellis 的 "spec"（`.trellis/spec/`）= **编码规范/约定**（≈ RepoMem persist/memory），非行为契约。

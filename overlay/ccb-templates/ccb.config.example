@@ -1,4 +1,4 @@
-# StrongerTrellis × CCB 示例配置 —— 映射 L1–L4 角色，每 agent 独占一窗（≈tab）
+# Arbor × CCB 示例配置 —— 映射 L1–L4 角色，每 agent 独占一窗（≈tab）
 # 放到你项目根的 .ccb/ccb.config；校验：ccb config validate
 # 改布局后必须 `ccb kill && ccb` 或 `ccb -n` 才重建窗口（普通重启只 reattach）。
 #

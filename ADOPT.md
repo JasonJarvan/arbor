@@ -1,4 +1,4 @@
-# 采纳 StrongerTrellis
+# 采纳 Arbor
 
 把本 overlay 叠进一个已用 Trellis 的项目仓。核心理念：**overlay 铺进 `.trellis/spec/guides/` + 少量 workflow.md 定制，用 `.git/info/exclude` 从产品仓隐身，用独立 `hgit` 本地仓记历史。**
 
@@ -9,7 +9,7 @@
 ## 一键
 ```bash
 cd /path/to/your-repo
-bash /path/to/StrongerTrellis/adopt.sh
+bash /path/to/Arbor/adopt.sh
 ```
 脚本做：铺 guides / scripts / hgit / `.work_context` 模板 → 写 `.git/info/exclude` → 建 `.harness-vcs` 本地仓打基线。
 

@@ -1,6 +1,6 @@
-# CCB 集成：可见多代理运行时（ST 第三支柱）
+# CCB 集成：可见多代理运行时（Arbor 第三支柱）
 
-> ST 栈 = **Trellis**（工作流引擎）+ **CodeTeam 方法论**（L1–L4 角色 / sendbox / dashboard / RepoMem / 门控）+ **CCB**（可见可控的多 agent 运行时）。本篇定义 CCB 在栈里的分工与用法。研究实证见 `.work_context/ccb-investigation.md`。
+> Arbor 栈 = **Trellis**（工作流引擎）+ **CodeTeam 方法论**（L1–L4 角色 / sendbox / dashboard / RepoMem / 门控）+ **CCB**（可见可控的多 agent 运行时）。本篇定义 CCB 在栈里的分工与用法。研究实证见 `.work_context/ccb-investigation.md`。
 
 ## 三层分工（CCB 不越界）
 
@@ -56,4 +56,4 @@
 ## 何时用 CCB / 何时不用
 - **用**：多 agent 并发、要实时催/问/自动回投/自动重试、人想可见地盯多 pane。
 - **不用**（退回 Trellis 原生 subagent）：单会话一次性 fan-out（subagent 更简单、不额外烧额度）。
-- 跨机共享 harness ≠ CCB 职责 → 走 ST 模板 / 共享 harness 仓。
+- 跨机共享 harness ≠ CCB 职责 → 走 Arbor 模板 / 共享 harness 仓。
