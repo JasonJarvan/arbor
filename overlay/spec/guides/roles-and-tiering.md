@@ -33,7 +33,7 @@
 
 ## 级间交办：瞬态用 CCB / durable 用 sendbox
 - **瞬态**（催活/问答/要即时结论）→ **CCB `ask <agent>`**（自动回投，不需人带话；见 `ccb-integration.md`）。
-- **durable**（handoff/decision/plan-ready/晋升/改 scope）→ **sendbox 信** + HITL 落定前确认（见 `sendbox.md`）。
+- **durable**（handoff/decision/plan-ready/晋升/改 scope）→ **自动 `ask` 送达 + 自动生成信物落 sendbox（人过目、不手写）+ 认作已定前 HITL 确认**（见 `sendbox.md`）。
 - CCB pane agent 承载 L4/L3/L2；L1 subagent 在 Impler pane 内 auto-spawn。
 
 ## 与 Trellis 原生的关系

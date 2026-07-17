@@ -37,7 +37,7 @@
 
 ## 路由规则（对齐 durable 定义）
 - **瞬态 chatter**（ack/状态/催活/即时结论）→ **CCB `ask`**（全自动，其 `messages.jsonl` 即够）。
-- **durable 承诺**（映射 EVE / 决策 / 计划 / 晋升 / 改 scope 的 delivery）→ **从 `ask` 升级为写 sendbox 信 + HITL 落定前确认**。
+- **durable 承诺**（映射 EVE / 决策 / 计划 / 晋升 / 改 scope 的 delivery）→ **自动走 `ask` 送达 + 自动生成一份信物落 sendbox（人只过目、不手写）+ 在「认作已定」（晋升/提交/改 scope）前停下等 user 确认**（对齐 `sendbox.md` durable 口径）。
 - **任务档案** → Multica（`after_start/after_archive` hook）。
 - 即：**CCB 里跑，durable 结论落 sendbox，任务落 Multica。**
 - `--callback` 仅用于「job 正跑时嵌套 ask」；顶层用普通 `ask`（结果照样自动回投）。
@@ -46,7 +46,7 @@
 - `.ccb/ccb.config`（TOML v2）：`[windows]` = tmux 窗口 + agent 组；`name:provider`；`(worktree)` 给 agent 独立 worktree（并发多 Impler 隔离用）。
 - **一 agent 一窗（≈tab）**：每个 agent 单独一个 `[windows]` 条目；切换 `Ctrl-b n/p/0-9`、`Ctrl-b z` 全屏。
 - ⚠️ 改布局后 **`ccb kill && ccb` 或 `ccb -n`** 才重建窗口（普通重启只 reattach 旧会话）。
-- CCB 用**私有 tmux**（`.ccb/ccbd/tmux.sock`），与 zellij 无冲突可共存（zellij 外层包 CCB-tmux），但换不成 zellij。
+- CCB 用**私有 tmux**（`.ccb/ccbd/tmux.sock`），不碰系统级终端复用器；但 CCB **硬依赖 tmux**，不可替换为其它复用器。
 
 ## 安全与稳定（融入前必读）
 - **权限模型（安全底线）**：默认 `ccb` 疑似开 CLI 自动放行（`ccb -s` = 关闭该 override）。**用 CCB 跑会改代码的 Impler 于真实仓前，必须先确认放行范围 / 用 `-s`**——否则 agent 可能自动放行写操作。

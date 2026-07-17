@@ -31,6 +31,9 @@
 ## Merge Gates + Challenge-before-ack + HITL 晋升门
 
 - **HITL 晋升门**（知识进 `.trellis/spec/` 或 ADR）：finish 时把晋升候选列给用户评审再落盘，不自动写。
-- **Challenge-before-ack（内置于 HITL 晋升门，不可拆）**：ack 晋升候选**前**，先派一个子代理**唱反调**——查：过度晋升？重复于 prd/spec/**codegraph 可派生的结构事实**？可逆选择当永久？验收未达标？被否的更强方案？然后 owner（HITL 时是用户）看着反调再拍。子代理只挑战，不替 owner 决策。
+- **Challenge-before-ack（内置于 HITL 晋升门，不可拆，subagent 驱动）**：ack 晋升候选**前**，主会话**必须派一个子代理**唱反调，且**至少**做两件事：
+  1. **查重**：把每个晋升候选与既有 `.trellis/spec/` + ADR + methodology + 已有 mem 逐条比对，确认**不存在重复**（重复则删、不晋升）；结构性事实用 codegraph 核（代码可派生的不进 mem）。
+  2. **查矛盾**：候选是否与既有 spec/ADR/mem **冲突**（同一主题不同结论、被推翻的旧决策未标 superseded）；**有矛盾则明确列出冲突双方 + 供 user 决定**（保留哪个 / 合并 / 标 superseded），不由子代理或主会话自行裁。
+  其余仍查：过度晋升？可逆选择当永久？验收未达标？被否的更强方案？子代理**只挑战**，最终 owner（HITL 时=用户）看着反调 + 冲突清单再拍。
 - **顺序**：security-scan（依赖变更时）pass → 进 MR/`/pr`；HITL 晋升在 archive 后（RepoMem.merge 语义）。
 - 一个变更未过 trellis-check + 行为自验，不进收尾；依赖变更未过 security-scan，不合 release。
