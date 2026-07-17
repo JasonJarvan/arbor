@@ -18,7 +18,7 @@
 - **L2 Impler**：本 L2 的 1.0b research-first + RepoMem.read → Phase 2 TDD loop（红-绿-重构，**派 L1 subagent** 做切片）→ 3.3 产出 spec/ADR **晋升候选**（surface 给上级，不自晋升）→ sendbox 回报 done。
 - **L1 subagent**：`trellis-implement`/`trellis-check`/`trellis-research` 自动派生，做单一切片/检查/检索；不再往下派、不越权。dispatch prompt 带 `Active task:`（见 workflow.md 2.1）。
 
-## 生命周期（按场景，从开始到结束跑哪些 step）
+## 建议的生命周期（按场景，从开始到结束跑哪些 step，非强制）
 
 ### 场景 A：单体小改（fast lane，L2 Impler 直做，或 L4 直做）
 `no_task → 建 task(Lane=fast) → 1.0b research-first(轻) → [brainstorm 常跳，记 skip-log] → prd-only → start → 2.1 实现(fast-lane 琐碎可免 red-test-first，记 skip-log；否则 TDD) → 2.2 trellis-check → 3.3 判 spec/ADR(多为无) → /commit(ask-first) → /pr 进当期 release(security-scan 若动依赖) → finish-work`。无 L3/L4 编排、无 sendbox。
@@ -31,5 +31,10 @@
 
 > step 细节见 workflow.md Phase 1/2/3 + `pipeline-mapping.md`（HS 15-step 落点）；门控 policy 见 `execution-policy.md`；交办见 `sendbox.md`。
 
+## 级间交办：瞬态用 CCB / durable 用 sendbox
+- **瞬态**（催活/问答/要即时结论）→ **CCB `ask <agent>`**（自动回投，不需人带话；见 `ccb-integration.md`）。
+- **durable**（handoff/decision/plan-ready/晋升/改 scope）→ **sendbox 信** + HITL 落定前确认（见 `sendbox.md`）。
+- CCB pane agent 承载 L4/L3/L2；L1 subagent 在 Impler pane 内 auto-spawn。
+
 ## 与 Trellis 原生的关系
-Parent/Child Task Trees + 子代理 dispatch + `task.py --mine`/assignee 是载体。channel-driven 面向程序化 peer；本模型是**人驱动并发 session + sendbox 异步信**，用 native/tdd + sendbox。
+Parent/Child Task Trees + 子代理 dispatch + `task.py --mine`/assignee 是载体。channel-driven 面向程序化 peer；本模型是**人驱动并发 session + CCB 实时 `ask` + sendbox 异步 durable 信**，用 native/tdd + CCB + sendbox。

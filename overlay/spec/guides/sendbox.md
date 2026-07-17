@@ -39,9 +39,15 @@ created_in: <来源角色/session>
 - 无 frontmatter 又无单一明确收件人的信 = 畸形。
 
 ## Handoff 信必备正文（交办给执行角色，见 `_TEMPLATE-handoff.md`）
-1. **`read_first`（绝对路径，硬性 N19）**：`<REPO_ROOT>/.trellis/workflow.md` + 相关 guides + 该任务 `prd.md`（worktree/独立 session 看不到被 exclude 的 harness overlay，相对路径悬空）。
+1. **`read_first`（绝对路径，硬性 N19）**：`/home/<user>/Codes/<project>/.trellis/workflow.md` + 相关 guides + 该任务 `prd.md`（worktree/独立 session 看不到被 exclude 的 harness overlay，相对路径悬空）。
 2. **process-completeness（N20）**：遵标准 Pipeline，或逐条声明短路的 step（接收方抄进自己 task 记录）；不得静默省略 TDD/security-scan/HITL。
 3. **任务引用** + Multica issue。
+
+## 自动路由 vs 人确认（durable 边界，A2A 自动化判据）
+交办可自动化（如 CCB `ask --callback`/`--silence`）到什么程度，按下列切分：
+- **瞬态 = 全自动、免确认**：ack / 状态 / done 通知 / blocker 上报 / 提问 —— 纯协调 chatter，直接自动路由。
+- **durable = 自动送达 + 落定前人确认**：满足任一——① 映射到某 task/EVE；② 产生/改变决策、计划、晋升候选；③ 需 outlive 会话成为记录（plan-ready / decisions / 改 scope 的 delivery / 晋升候选）。**自动送达**，但接收侧/门在"认作已承诺/落定"前**停下等 user 确认**（对齐 HITL/ask-first）。
+- 一句话：**协调 chatter 全自动；承诺级记录 自动送达 + 落定前人确认。**
 
 ## 生命周期
 - 瞬态（ack/greenlight/blocker/done）→ **burn**。

@@ -22,7 +22,8 @@ bash /path/to/StrongerTrellis/adopt.sh
    - Phase 3.4 defer 你的 git/MR 约定；Phase 3.5 加 Multica WIMTB。
 2. **Multica**（可选）：设 `MULTICA_WORKSPACE_ID` / `TRELLIS_MULTICA_PROJECT_ID`；`.trellis/config.yaml` 挂 `hooks.after_start/after_archive: python3 scripts/trellis_multica_sync.py on-start|on-archive` + `session_auto_commit: false`。不用 Multica 则跳过。
 3. **codegraph**（可选）：`codegraph init && codegraph install`（写 `.mcp.json`）。
-4. 重启 AI session。
+4. **CCB 多代理运行时**（可选，`npm i -g @seemseam/ccb`）：把 `overlay/ccb-templates/ccb.config.example` 拷成 `.ccb/ccb.config`（映射 L1–L4，一 agent 一窗），`ccb config validate` → `ccb` 启动。⚠️**安全**：跑会改代码的 impler 于真实仓前，先确认放行范围或用 `ccb -s`；三层分工与用法见 `guides/ccb-integration.md`。不做多 agent 则跳过。
+5. 重启 AI session。
 
 ## 适配面（替换 everclaw/everme worked-example）
 | 占位 | 换成 |

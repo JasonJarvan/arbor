@@ -1,0 +1,26 @@
+# StrongerTrellis × CCB 示例配置 —— 映射 L1–L4 角色，每 agent 独占一窗（≈tab）
+# 放到你项目根的 .ccb/ccb.config；校验：ccb config validate
+# 改布局后必须 `ccb kill && ccb` 或 `ccb -n` 才重建窗口（普通重启只 reattach）。
+#
+# L4 RootOrche = 与 human 对话/编排；L3 SubOrche = 管一批 L2；L2 Impler = 实现一个 L2（各自 worktree 隔离）；
+# L1 subagent = Impler pane 内 auto-spawn（不在此配）；ccb_self = 配置自省（稳定入口建议 claude 后端）。
+# 稳定入口优先 claude；agent 名唯一、role 可复用（可加 impler3/suborc2…）。
+
+version = 2
+entry_window = "rootorc"
+
+[windows]
+rootorc  = "rootorc:claude"
+suborc   = "suborc1:claude"
+impl     = "impler1:claude(worktree)"
+impl2    = "impler2:claude(worktree)"
+review   = "reviewer:claude"
+self     = "ccb_self:claude"
+
+[ui.sidebar]
+mode = "every_window"
+width = "15%"
+comms_height = "15%"
+
+# 交办：瞬态用 `ccb ask <agent>`（自动回投）；durable 落 sendbox 信 + HITL 确认；任务档案落 Multica。
+# ⚠️ 安全：默认 ccb 疑似开 CLI 自动放行；跑会改代码的 impler 于真实仓前，先确认放行范围或用 `ccb -s`。

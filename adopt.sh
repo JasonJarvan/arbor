@@ -22,6 +22,9 @@ mkdir -p "$ROOT/.work_context"
 [ -e "$ROOT/.work_context/sendbox" ]   || cp -r "$SRC/work_context-templates/sendbox"   "$ROOT/.work_context/"
 [ -e "$ROOT/.work_context/Dashboard" ] || cp -r "$SRC/work_context-templates/Dashboard" "$ROOT/.work_context/"
 
+echo "→ 铺 CCB 配置示例（可选，不覆盖已存在；用多 agent 才需 ccb）"
+[ -e "$ROOT/.ccb/ccb.config" ] || { mkdir -p "$ROOT/.ccb"; cp "$SRC/ccb-templates/ccb.config.example" "$ROOT/.ccb/ccb.config"; }
+
 echo "→ 写 .git/info/exclude（harness overlay 隐身于产品仓）"
 EXC="$ROOT/.git/info/exclude"
 grep -q "StrongerTrellis overlay" "$EXC" 2>/dev/null || cat >> "$EXC" <<'EOF'
@@ -30,6 +33,7 @@ grep -q "StrongerTrellis overlay" "$EXC" 2>/dev/null || cat >> "$EXC" <<'EOF'
 /.trellis/
 /.mcp.json
 /.codegraph/
+/.ccb/
 /scripts/trellis_multica_sync.py
 /AGENTS.md
 /hgit

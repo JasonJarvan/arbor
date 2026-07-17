@@ -2,9 +2,15 @@
 
 > **专为超长程 Coding 任务设计的更强的 Trellis。**
 
-StrongerTrellis 是叠加在 [Trellis](https://www.npmjs.com/package/@mindfoldhq/trellis) 之上的一层**纪律与协作增强**——吸纳自 everclaw 的 HarnessStack 方法论，把 Trellis 的 3 阶段工作流扩成一套能扛住**多会话、多角色、超长程**编码任务的 harness：显式门控、记忆分层、多镜头验证、角色分层协作、跨会话交办、持久化到 issue 追踪，且**全程不污染产品仓**。
+StrongerTrellis 把三样东西合成一套能扛**超长程编码**的 harness：
 
-它不是 fork Trellis，而是一个**可 adopt 的 overlay**：你照常 `trellis init`，再把本仓的 overlay 叠上去。
+- **Trellis** —— 工作流引擎（3 阶段 Plan/Execute/Finish、任务系统、breadcrumb）。
+- **CodeTeam 方法论** —— 吸纳自 everclaw HarnessStack 的纪律层：L1–L4 角色分层、显式门控（含 auto-judge/HITL）、记忆分层（RepoMem + ADR + 晋升门 + challenge-before-ack）、多镜头验证、sendbox 语义交办、Dashboard 待办投影、Multica 任务台账。
+- **CCB** —— 可见可控的多 agent 运行时（tmux pane 里的 rootorc/suborc/impler，`ask` A2A 自动回投+重试），接管「实时多 agent 协调」这一动作层。
+
+三层分工：**Multica 存任务档案 · sendbox 存 durable 语义交办 · CCB 跑瞬态实时协调**（详见 [`ccb-integration.md`](./overlay/spec/guides/ccb-integration.md)）。
+
+它不是 fork Trellis/CCB，而是一个**可 adopt 的 overlay**：照常 `trellis init`（可选装 CCB），再把本仓 overlay 叠上去。**全程不污染产品仓**（`.git/info/exclude` + 独立 `hgit` 本地版本仓）。
 
 ---
 
@@ -22,6 +28,7 @@ Trellis 原生擅长：任务脚手架、per-turn breadcrumb、跨工具对话�
 | **认知负担** | breadcrumb/statusline | **Dashboard** 跨会话「此刻轮到人做什么」单一投影 |
 | **持久化** | 本地文件 | **Multica** issue 镜像（一 task=一 issue，parent/child↔L3/L2，完成 WIMTB 附件+摘要） |
 | **代码情报** | grep/glob | **codegraph** MCP（符号/调用/影响面）——喂养 red-team 证据、晋升纪律的客观基准 |
+| **多代理运行时** | 一次性 subagent | **CCB**（可见 tmux pane 多 agent + `ask` A2A 自动回投/重试）——接管实时多 agent 协调；durable 落 sendbox、任务落 Multica |
 | **不污染产品仓** | `.trellis/` 提交进仓 | **`.git/info/exclude` overlay + 独立 `hgit` 本地版本仓**：harness 有史可退、却永不进功能分支/push |
 | **方法论沉淀** | — | 9 簇 `methodology/`（LLM 测试、验证纪律、契约防漂移、MR、依赖治理、错误处理、本地文档、handoff 归因…）从真实项目提炼 |
 
@@ -73,11 +80,13 @@ overlay/spec/guides/            # 纪律与方法论 guides（本仓核心）
   repomem-doc-boundary.md       # 记忆分层 + 文档边界 + Pairing
   verification-and-gates.md     # 多 lens + security gate + challenge-before-ack
   sendbox.md / dashboard.md     # 跨会话交办 / 待办投影（host 配置 + 规范）
+  ccb-integration.md            # CCB 多代理运行时集成（三层分工 + 权限安全）
   pipeline-mapping.md           # HarnessStack 15-step → Trellis 落点
   decisions/TEMPLATE.md         # ADR 模板（带 Origin）
   methodology/                  # 9 簇工程纪律（真实项目提炼）
 overlay/scripts/                # trellis_multica_sync.py（env 配置）+ hgit
 overlay/work_context-templates/ # sendbox（toAgent/toHuman）+ Dashboard 脚手架
+overlay/ccb-templates/          # .ccb/ccb.config 示例（L1–L4→CCB agents，一 agent 一窗）
 adopt.sh / ADOPT.md             # 一键 adopt + 说明
 ```
 
