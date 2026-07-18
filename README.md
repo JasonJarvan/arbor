@@ -6,7 +6,13 @@
 >
 > 中文说明见 [README.zh.md](./README.zh.md)。
 
-Arbor combines three things into a harness that survives **ultra-long-horizon coding** (one goal spanning dozens of sessions, many concurrent sub-tasks, needing audit and rollback):
+`Apache-2.0` · `overlay for Trellis` · `deps: Trellis + CCB — AGPL, installed separately, not bundled` · [中文 README](./README.zh.md)
+
+**What it is.** Arbor is an *adoptable overlay* that turns Trellis into a harness built to survive **ultra-long-horizon coding** — one goal spanning dozens of sessions, many concurrent sub-tasks, needing audit and rollback.
+**Who it's for.** Teams (or a solo dev) running multi-session AI coding who have hit the wall where a single agent loses the plot across sessions, gates get silently skipped, and there is no clean way to roll a harness change back.
+**What it solves.** It layers role tiering, explicit gates, layered memory, semantic cross-session handoff, and a visible multi-agent runtime on top of Trellis — **without ever polluting your product repo**.
+
+Three pillars:
 
 - **Trellis** — the workflow engine (3 phases Plan/Execute/Finish, task system, per-turn breadcrumb).
 - **CodeTeam methodology** — the discipline layer: L1–L4 role tiering, explicit gates (incl. auto-judge/HITL), layered memory (RepoMem + ADR + promotion gate + challenge-before-ack), multi-lens verification, sendbox semantic handoff, a pending-actions Dashboard, and a task ledger.
@@ -32,6 +38,14 @@ Arbor is not a fork of Trellis or CCB. It is an **adoptable overlay** that never
 | No product-repo pollution | `.trellis/` committed | **`.git/info/exclude` overlay + separate `hgit` history** — versioned/rollbackable, never in feature branches/push |
 | Methodology corpus | — | 9 `methodology/` clusters distilled from real projects |
 
+## Who is this for
+
+**Adopt Arbor if** you run AI coding across many sessions on one long goal, coordinate more than one agent at a time, and need the work to be auditable and reversible — and you want that discipline *without* committing harness files into your product repo.
+
+**You probably don't need it (yet) if** your work is single-session, one-agent, short-horizon tasks — plain Trellis (or no harness at all) is lighter. Arbor's value shows up exactly when a session boundary, a concurrent sub-task, or a "how did we get here?" audit would otherwise cost you.
+
+Everything beyond the base overlay is **opt-in**: the task ledger, CCB multi-agent runtime, and codegraph are all optional. The minimum that delivers value is `adopt.sh` + pasting the workflow customization block.
+
 ## Install
 
 **Option A — hand a prompt to an agent (recommended).** Paste the bootstrap prompt in [INSTALL.md](./INSTALL.md) into a fresh coding-agent session opened in your repo; it installs the dependencies (Trellis, and optionally CCB / codegraph), runs `trellis init`, clones Arbor, and runs `adopt.sh`.
@@ -46,12 +60,67 @@ bash /tmp/arbor/adopt.sh                 # lays overlay, writes .git/info/exclud
 ```
 Step-by-step adoption + adaptation checklist: **[ADOPT.md](./ADOPT.md)**.
 
+### What you get after adopting (minimal first run)
+
+Into an otherwise untouched repo, `adopt.sh` lays down — all hidden from your product git via `.git/info/exclude`:
+
+- `.trellis/spec/guides/` — the discipline + methodology guides ([index](./overlay/spec/guides/index.md)), read on demand by your agent during Plan/Execute/Finish.
+- `.trellis/workflow.md` — after you paste the [customization block](./overlay/workflow-customization.md), the pipeline (gates, verification topology, promotion gate) is live.
+- `.work_context/` — sendbox (directed handoff letters) + Dashboard (pending-actions projection) scaffolds.
+- `.harness-vcs/` + `hgit` — a separate local history for the harness, so `hgit log` / `hgit checkout <sha>` roll changes back independent of your product `git`.
+
+Restart your AI session and the guides + workflow customization take effect. `git status` on your product repo stays clean — none of the above is visible to it.
+
 ## Architecture: overlay + local history repo
 
 - **Overlay** — `overlay/` lays into your project's `.trellis/spec/guides/`, `scripts/`, `.work_context/` templates + a workflow.md customization block.
 - **Invisible to the product repo** — those paths go into `.git/info/exclude` (per-clone, uncommitted) → product repo / feature branches / push never see them.
 - **Rollbackable** — a separate git repo (`.harness-vcs`, no remote) + an `hgit` wrapper versions the harness; `hgit log` / `hgit checkout <sha> -- <path>` to roll back, decoupled from product `git`.
 - **Team / multi-machine** — `hgit remote add` + push to share; or Trellis's native `--workflow-source`.
+
+Three repos, kept deliberately separate:
+
+```
+        ┌──────────────────────────────────────┐
+        │  Arbor template repo (this repo)      │   Apache-2.0
+        │  overlay/ guides · scripts · templates│   generic; placeholders <REPO_ROOT>/<project>
+        └───────────────────┬──────────────────┘
+                            │  adopt.sh  (lay overlay + specialize placeholders)
+                            ▼
+  ┌──────────────────────────────────────────────────────────┐
+  │  Your product repo  (git)                                 │
+  │                                                           │
+  │    src/  ...................  your code — committed/pushed │
+  │    .trellis/spec/guides/  ...  overlay (the harness)       │
+  │    .git/info/exclude  ........  makes the overlay          │
+  │                                 INVISIBLE to product git   │
+  └───────────────────────────┬──────────────────────────────┘
+                              │  harness changes versioned by
+                              ▼
+  ┌──────────────────────────────────────────────────────────┐
+  │  .harness-vcs   (hgit — local git repo, no remote)        │
+  │    hgit log   ·   hgit checkout <sha> -- <path>  (rollback)│
+  └──────────────────────────────────────────────────────────┘
+```
+
+Your product remote never sees the harness; the harness has its own history you can roll back; Arbor upstream stays generic so improvements flow both ways (see [`arbor-sync`](./skills/arbor-sync/SKILL.md)).
+
+## Guides
+
+The core of Arbor is its discipline + methodology guides, laid into `.trellis/spec/guides/`. Full index with "when to read" cues: [`overlay/spec/guides/index.md`](./overlay/spec/guides/index.md).
+
+| Guide | What it covers |
+|---|---|
+| [Roles & tiering L1–L4](./overlay/spec/guides/roles-and-tiering.md) | RootOrche / SubOrche / Impler / subagent + per-tier pipeline slices + lifecycle scenarios |
+| [Execution Policy & Skip](./overlay/spec/guides/execution-policy.md) | four-level gates (auto / auto-judge / ask-first / HITL) + Skip Bias + no-silent-skip audit |
+| [RepoMem: doc boundary & promotion](./overlay/spec/guides/repomem-doc-boundary.md) | three-tier epistemics + Document-Boundary authority table + Pairing Rules + persist discipline |
+| [Verification & Gates](./overlay/spec/guides/verification-and-gates.md) | multi-lens verification + security-scan hard MR gate + review + challenge-before-ack |
+| [Sendbox handoff](./overlay/spec/guides/sendbox.md) | cross-session directed letters (absolute read_first + process-completeness + lifecycle/WIMTB) |
+| [Dashboard](./overlay/spec/guides/dashboard.md) | single projection of "what does the human owe now" across sessions |
+| [CCB integration](./overlay/spec/guides/ccb-integration.md) | visible multi-agent runtime; transient `ask` vs durable sendbox; permission safety |
+| [HS 15-step mapping](./overlay/spec/guides/pipeline-mapping.md) | HarnessStack 15-step → Trellis phases / guides crosswalk |
+| [Methodology clusters](./overlay/spec/guides/methodology/index.md) | 9 clusters (LLM testing / verification / contract drift / MR / dependencies / errors / local docs / handoff attribution …) |
+| [ADR template](./overlay/spec/guides/decisions/TEMPLATE.md) | architecture decision record (three-gate self-check + `Origin` traceability) |
 
 ## Adaptation surface
 
@@ -65,8 +134,13 @@ overlay/scripts/                # trellis_multica_sync.py (env-configured) + hgi
 overlay/work_context-templates/ # sendbox (toAgent/toHuman) + Dashboard scaffolds
 overlay/ccb-templates/          # .ccb/ccb.config example (L1–L4 → CCB agents)
 overlay/workflow-customization.md  # the workflow.md customization block
+skills/arbor-sync/              # bidirectional overlay sync (de-privatize + conflict mediation)
 INSTALL.md · adopt.sh · ADOPT.md   # install prompt + one-shot adopt + guide
 ```
+
+## Contributing
+
+Arbor is a corpus of generalized engineering discipline — contributions of new methodology clusters, guide improvements, and adopt/sync tooling are welcome. Ground rules: keep guides generic (placeholders, no absolute paths / internal names / secrets), never paste text sourced from the AGPL dependencies, and use English commits. See **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
 ## License
 

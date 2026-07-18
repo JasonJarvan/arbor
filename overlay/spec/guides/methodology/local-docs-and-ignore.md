@@ -1,6 +1,6 @@
 # T8 · 本地文档 / gitignore 分层治理
 
-> 源：`personal-local-gitignore-pattern` · `version-plan`（治理 nugget）。**是 <project> §12 `.work_context/` + 本方案 G0 的方法论背书。**
+> 源：`personal-local-gitignore-pattern` · `version-plan`（治理 nugget）。**是 <project> 本地文档约定 + `.work_context/` 的方法论背书。**
 
 ## 核心
 
@@ -24,4 +24,4 @@
 - 周期：跟随发布列车节奏（每个 release 周期过一遍），非每任务。
 
 ## 落点
-workflow.md docs 治理规则；与 `docs/engineering.md` §12 呼应；Multica WIMTB 见 verification-and-gates + proposal M2。
+workflow.md docs 治理规则；与 <project> 的本地工程文档约定呼应；Multica WIMTB 见 verification-and-gates。

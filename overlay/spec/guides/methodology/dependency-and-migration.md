@@ -1,6 +1,6 @@
 # T5 · 依赖 / 迁移治理
 
-> 源：`hermes-fork-strategy` · `third-party-backend-fallback-ladder` · `cross-language-rpc-adapter-pattern` · `dsl-vs-python-api-decision`（剥离 hermes/tui-use 选型细节）。
+> 源：`vendor-fork-strategy` · `third-party-backend-fallback-ladder` · `cross-language-rpc-adapter-pattern` · `dsl-vs-python-api-decision`（剥离产品特定选型细节）。
 
 ## 核心
 

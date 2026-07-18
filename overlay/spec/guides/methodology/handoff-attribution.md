@@ -1,6 +1,6 @@
 # T9 · handoff 归因反模式
 
-> 源：`handoff-bisect-window-attribution-anti-pattern`。强化 sendbox handoff（N19/N20）。
+> 源：`handoff-bisect-window-attribution-anti-pattern`。强化 sendbox handoff。
 
 ## 核心
 

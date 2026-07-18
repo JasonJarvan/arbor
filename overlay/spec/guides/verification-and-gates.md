@@ -1,6 +1,6 @@
 # Verification Topology & Merge Gates（<project>）
 
-> 吸纳自 HarnessStack § Verification Topology / Merge Gates / Full-lane smoke gate。详案 proposal #6/S4/#9/N3/N12。
+> 吸纳自 HarnessStack § Verification Topology / Merge Gates / Full-lane smoke gate。
 
 ## 验证 lens（多镜头）
 
@@ -10,11 +10,11 @@
 | 行为自验 | 行为是否真对 | SP `verification-before-completion` | 收尾前（与 check 并列**双 lens**）|
 | prd 验收核对 | 是否交付了 prd 承诺 | 逐条对 `prd.md` 验收标准 | 2.2 final pass |
 | security-scan | 依赖/供应链是否回归 | 见下 | 依赖变更 + MR 前 |
-| 人工 smoke | 真人在真应用里能用吗 | `playwright`/`webapp-testing` skill | 用户可见/交互改动（web/framer）|
+| 人工 smoke | 真人在真应用里能用吗 | `playwright`/`webapp-testing` skill | 用户可见/交互改动（web 前端）|
 
 ## security-scan（依赖安全扫描）—— 接 MR-into-release 硬 gate
 
-- **工具按子树**：变更命中 `server/`|`cli/`（`go.mod`/`go.sum` 或**代码改动**——govulncheck 是可达性扫描，代码触及已知 CVE 路径也算）→ `govulncheck ./...`；命中 `plugins/`|`web/`|`framer/`（`package-lock.json` 变更）→ 对应目录 `npm audit --audit-level=high`。
+- **工具按子树**：变更命中 `server/`|`cli/`（`go.mod`/`go.sum` 或**代码改动**——govulncheck 是可达性扫描，代码触及已知 CVE 路径也算）→ `govulncheck ./...`；命中 `plugins/`|`web/`（`package-lock.json` 变更）→ 对应目录 `npm audit --audit-level=high`。
 - **触发**：依赖变更时必跑；多子树各跑各的。
 - **gate 位置（关键修正）**：<project> 真闸是 **MR 进 `release/YYYYMMDD`**，**不是** `task.py archive`（本地簿记，拦不住发货）。→ security-scan pass 是 **`/pr` 建 MR 的前置**；**未跑或未裁决 → 不得合入 release**。policy=ask-first（基线已知 CVE 由用户裁 accept-vs-fix）。
 - 跳过（无依赖变更）用 Auto-Skip Log；跳过一个**有**依赖变更的扫描 = Recipe Invariant Exception。

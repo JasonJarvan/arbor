@@ -1,6 +1,6 @@
 # RepoMem 层：记忆分层 · 文档边界 · 晋升纪律（<project>）
 
-> 吸纳自 HarnessStack § Repository Memory Layer / Task Identifier and Document Boundary。<project> 无 OpenSpec、无 codegraph 作真源时的重述见文末。详案 proposal v3.1/v5/v7。
+> 吸纳自 HarnessStack § Repository Memory Layer / Task Identifier and Document Boundary。<project> 无 OpenSpec、无 codegraph 作真源时的重述见文末。
 
 ## 三层认知论
 

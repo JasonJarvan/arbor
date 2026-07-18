@@ -1,6 +1,6 @@
 # T7 · 错误处理与可观测
 
-> 源：`broad-except-in-init-conflates-failure-modes`（剥离 JSON-RPC/wire 细节；对 Go error wrapping 同样成立）。
+> 源：`broad-except-in-init-conflates-failure-modes`（剥离具体传输/wire 细节；对 Go error wrapping 同样成立）。
 
 ## 核心
 

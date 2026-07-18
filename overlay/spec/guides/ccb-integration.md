@@ -1,6 +1,6 @@
 # CCB 集成：可见多代理运行时（Arbor 第三支柱）
 
-> Arbor 栈 = **Trellis**（工作流引擎）+ **CodeTeam 方法论**（L1–L4 角色 / sendbox / dashboard / RepoMem / 门控）+ **CCB**（可见可控的多 agent 运行时）。本篇定义 CCB 在栈里的分工与用法。研究实证见 `.work_context/ccb-investigation.md`。
+> Arbor 栈 = **Trellis**（工作流引擎）+ **CodeTeam 方法论**（L1–L4 角色 / sendbox / dashboard / RepoMem / 门控）+ **CCB**（可见可控的多 agent 运行时）。本篇定义 CCB 在栈里的分工与用法。
 
 ## 三层分工（CCB 不越界）
 

@@ -10,4 +10,4 @@
 - **格式化淹没 review 的解法**：当 whole-tree format baseline（ruff/prettier/gofmt）把功能 review 淹没、reviewer 拒 merge 时：`git -w`/`-X`/revert **全失效**（有实证）；改用 **path-based scope filter 重做 clean MR**，跳过的 lint 存 local side branch 另行处理。
 
 ## 落点
-`.trellis/spec/guides` 的 git-MR 纪律；`/pr` `/new-branch` skill 的补充操作手册。**注意**：<project> 的具体 MR 流程以 `docs/engineering.md` §7 + `.claude/rules/mr-process.md` 为准，本篇是可泛化原则。
+`.trellis/spec/guides` 的 git-MR 纪律；`/pr` `/new-branch` skill 的补充操作手册。**注意**：<project> 的具体 MR 流程以你仓库的工程文档 + MR 约定为准，本篇是可泛化原则。

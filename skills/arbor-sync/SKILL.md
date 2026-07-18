@@ -1,6 +1,6 @@
 ---
 name: arbor-sync
-description: 在 Arbor 模板仓与某个采纳实例仓（如 everme）之间双向同步 overlay guides。push（实例→Arbor）先去隐私化再解冲突；pull（Arbor→实例）先特化占位再解冲突。因需隐私审计 + 冲突调解的判断，必须由 Agent 执行，不能只跑脚本。
+description: 在 Arbor 模板仓与某个采纳实例仓（如 myproject）之间双向同步 overlay guides。push（实例→Arbor）先去隐私化再解冲突；pull（Arbor→实例）先特化占位再解冲突。因需隐私审计 + 冲突调解的判断，必须由 Agent 执行，不能只跑脚本。
 ---
 
 # arbor-sync：Arbor ↔ 实例仓 双向同步
@@ -10,7 +10,7 @@ Arbor（泛化模板，占位 `<REPO_ROOT>`/`<project>`）与实例仓（具体�
 ## 前置
 确认并设好：
 - `ARBOR_ROOT`（Arbor 仓根）、`INSTANCE_ROOT`（实例仓根）
-- `INSTANCE_ABS`（实例绝对路径，如 `/abs/path/to/proj`）、`PROJECT`（实例项目名，如 `everme`）
+- `INSTANCE_ABS`（实例绝对路径，如 `/abs/path/to/proj`）、`PROJECT`（实例项目名，如 `myproject`）
 - 同步范围：默认 `spec/guides/`（含 methodology、decisions/TEMPLATE）；`scripts/`、`ccb-templates/`、`workflow-customization.md` 按需。
 
 ## push：实例 → Arbor（把实验田改进泛化上推）
@@ -54,4 +54,4 @@ Arbor（泛化模板，占位 `<REPO_ROOT>`/`<project>`）与实例仓（具体�
 - 主流向是 push（实例=实验田→泛化上模板）；pull 用于模板收到外部贡献时。
 
 ## 长期更省心
-若把 guide 正文做到**完全泛化**（everme 特例移进 workflow.md 定制层 + host-config），两边 guide 就一致，同步退化成纯拷贝 / `git subtree`，无需本 Skill 的 sed 转换（仍需冲突判断）。见 README「适配面」。
+若把 guide 正文做到**完全泛化**（实例特例移进 workflow.md 定制层 + host-config），两边 guide 就一致，同步退化成纯拷贝 / `git subtree`，无需本 Skill 的 sed 转换（仍需冲突判断）。见 README「适配面」。

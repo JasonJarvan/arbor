@@ -31,6 +31,7 @@ grep -q "Arbor overlay" "$EXC" 2>/dev/null || cat >> "$EXC" <<'EOF'
 
 # Arbor overlay — machine-local, never in product repo / branches / push
 /.trellis/
+/.work_context/
 /.mcp.json
 /.codegraph/
 /.ccb/
