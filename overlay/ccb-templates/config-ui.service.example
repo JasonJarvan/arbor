@@ -1,0 +1,14 @@
+[Unit]
+Description=<project> stable CCB Config UI
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=<REPO_ROOT>
+Environment=PATH=<CCB_BIN_DIR>:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 <REPO_ROOT>/.ccb/config-ui.py --no-open
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=default.target

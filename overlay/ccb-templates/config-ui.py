@@ -39,21 +39,30 @@ def load_settings() -> tuple[int, Path]:
     return port, token_path
 
 
+def write_new_token(token_path: Path) -> str:
+    token = secrets.token_urlsafe(32)
+    temporary_path = token_path.with_name(f".{token_path.name}.{os.getpid()}.tmp")
+    descriptor = os.open(
+        temporary_path,
+        os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+        0o600,
+    )
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            handle.write(f"{token}\n")
+        os.replace(temporary_path, token_path)
+        os.chmod(token_path, 0o600)
+    finally:
+        if temporary_path.exists():
+            temporary_path.unlink()
+    return token
+
+
 def load_or_create_token(token_path: Path) -> str:
     try:
         token = token_path.read_text(encoding="utf-8").strip()
     except FileNotFoundError:
-        token = secrets.token_urlsafe(32)
-        try:
-            descriptor = os.open(
-                token_path,
-                os.O_WRONLY | os.O_CREAT | os.O_EXCL,
-                0o600,
-            )
-        except FileExistsError:
-            return load_or_create_token(token_path)
-        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
-            handle.write(f"{token}\n")
+        return write_new_token(token_path)
     if len(token) < 32:
         raise SystemExit(f"Refusing weak Config UI token at {token_path}")
     os.chmod(token_path, 0o600)
@@ -64,11 +73,17 @@ def add_ccb_library_to_path() -> None:
     executable = shutil.which("ccb")
     if executable is None:
         raise SystemExit("ccb is not available on PATH")
-    ccb_root = Path(executable).resolve().parent
-    library = ccb_root / "lib"
-    if not (library / "cli").is_dir():
-        raise SystemExit(f"Unable to locate CCB Python library under {ccb_root}")
-    sys.path.insert(0, str(library))
+    resolved = Path(executable).resolve()
+    candidates = [resolved.parent / "lib"]
+    for parent in resolved.parents:
+        release_root = parent / ".ccb-release"
+        if release_root.is_dir():
+            candidates.extend(release_root.glob("*/lib"))
+    for library in candidates:
+        if (library / "cli").is_dir():
+            sys.path.insert(0, str(library))
+            return
+    raise SystemExit(f"Unable to locate a CCB Python library from {resolved}")
 
 
 def reload_config(dry_run: bool) -> dict[str, object]:
@@ -89,11 +104,16 @@ def main() -> None:
     parser.add_argument("--no-open", action="store_true", help="do not open a browser")
     parser.add_argument("--show-url", action="store_true", help="print the token-bearing local URL")
     parser.add_argument("--check", action="store_true", help="validate local settings without starting")
+    parser.add_argument("--rotate-token", action="store_true", help="replace the local token without starting")
     options = parser.parse_args()
 
     port, token_path = load_settings()
     if options.check:
         print(f"Config UI settings valid: 127.0.0.1:{port}; token file: {token_path}")
+        return
+    if options.rotate_token:
+        write_new_token(token_path)
+        print(f"Config UI token rotated: {token_path}")
         return
 
     token = load_or_create_token(token_path)

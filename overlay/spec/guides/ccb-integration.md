@@ -65,13 +65,16 @@
 
 ### 固定的本地 Config UI 端点（可选）
 
-`ccb config ui` 默认每次启动会生成新 token。若需要稳定的项目本地端点，可从 `overlay/ccb-templates/` 复制 `config-ui.py` 和 `config-ui.json` 到 `<REPO_ROOT>/.ccb/`，然后运行：
+`ccb config ui` 默认每次启动会生成新 token。若需要稳定的项目本地端点，可从 `overlay/ccb-templates/` 复制 `config-ui.py`、`config-ui.json`，并将 `config-ui.service.example` 复制为 `<REPO_ROOT>/.ccb/config-ui.service`；替换 service 文件中的 `<REPO_ROOT>`、`<CCB_BIN_DIR>`、`<project>`，再执行：
 
 ```bash
-python3 .ccb/config-ui.py
+systemctl --user link <REPO_ROOT>/.ccb/config-ui.service
+systemctl --user enable --now config-ui.service
 ```
 
-脚本只监听 `127.0.0.1`，首启将 owner-only token 写入 `.ccb/config-ui.token`；token 不应提交到版本控制，也不应写入 `ccb.config` 或 `config-ui.json`。用 `python3 .ccb/config-ui.py --check` 验证配置，用 `--show-url` 临时打印带 token 的本地 URL。
+服务只监听 `127.0.0.1`，首启将 owner-only token 写入 `.ccb/config-ui.token`；token 不应提交到版本控制，也不应写入 `ccb.config` 或 `config-ui.json`。用 `python3 .ccb/config-ui.py --check` 验证配置，怀疑泄露时用 `python3 .ccb/config-ui.py --rotate-token` 作废旧 token。
+
+> CCB Sidebar 的“打开 Config UI”是 CCB 原生入口，当前没有项目级重定向钩子；它仍会运行 `ccb config ui` 并产生临时随机端口/token。固定服务应直接访问其固定端口，不能把该 Sidebar 按钮当作固定入口。
 
 ## 安全与稳定（融入前必读）
 - **权限模型（安全底线）**：默认 `ccb` 疑似开 CLI 自动放行（`ccb -s` = 关闭该 override）。**用 CCB 跑会改代码的 Impler 于真实仓前，必须先确认放行范围 / 用 `-s`**——否则 agent 可能自动放行写操作。
