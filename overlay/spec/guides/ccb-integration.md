@@ -23,14 +23,14 @@
 
 - `.ccb/ccb.config` 的唯一 static agent 应是 `rootorc`。L2 Impler、L3 SubOrche 和 Reviewer 都按 task 生命周期创建并 release；不预留闲置 pane。
 - 每个 task 的 canonical `slug_id` 是 Trellis task 的 `task.json.name`（安全 slug），不是人类可读 `title`，也不是带日期的 task 目录名。
-- 派出 agent 时定义 `agent_id = <slug_id>--<role_key>`，例如 `feature-auth--impler`、`feature-auth--reviewer`。对同一个 agent，CCB `agent_name`/`ccb ask` target、Claude Code 会话名（启动后 `/rename <agent_id>`）、sendbox 收件目录 `toAgent/<agent_id>/` 和 handoff frontmatter 的 `agent_id` 必须精确一致。
+- 派出 agent 时定义 `agent_id = <slug_id>--<role_key>`，例如 `feature-auth--impler`、`feature-auth--reviewer`。对同一个 agent，CCB `agent_name`/`ccb ask` target、CCB window 名、Claude Code 会话名（启动后 `/rename <agent_id>`）、sendbox 收件目录 `toAgent/<agent_id>/` 和 handoff frontmatter 的 `agent_id` 必须精确一致。
 - 后缀满足 CCB 的全项目唯一性：仅串行运行一个 agent 时可复用裸 `slug_id`；Impler 与 Reviewer 可能并存时必须使用角色后缀。`role_key` 取 `impler`、`reviewer`、`suborc`；frontmatter 仍保留规范化 `role`，CCB Role Pack 仍负责领域能力。
 - 不强行统一 CCB `job_id`/`message_id`、Claude 内部 session UUID、runtime/worktree 路径、Trellis task 目录、Git branch 或 issue ID。这些必须在 handoff frontmatter（`task_slug`、`agent_id`、`task`、`multica_issue`）和 Dashboard 关联记录。
 
 ### 创建与释放
 
 1. 如需 Role Pack，先安装：`ccb roles install <role-id>`。
-2. 创建 agent：`ccb agent add <agent_id>:claude --role <role-id> --hidden --json`。
+2. 创建 agent：`ccb agent add <agent_id>:claude --role <role-id> --window <agent_id> --hidden --json`。
 3. 进入 Claude Code 后立即 `/rename <agent_id>`，读取 `toAgent/<agent_id>/` 的 handoff。
 4. 完成 durable handoff、归档 task 并确认无 queued work 后：`ccb agent release <agent_id> --idle-only --json`。
 

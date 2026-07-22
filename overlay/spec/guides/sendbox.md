@@ -19,7 +19,7 @@
 - 都在 `.work_context/`（git-ignored → 本地；副仓 `hgit` 记历史）。
 
 ## 信命名规范
-`from-<task>-<type>.md` —— `<task>` = 来源 L2/L3 task 的 slug；`<type>` ∈
+`from-<task>-<type>.md` —— `<task>` = 来源 L2/L3 task 的 `task.json.name`（即 `slug_id`）；`<type>` ∈
 `handoff`（派活）· `done`（交付回报）· `ack`（确认）· `blocker`（阻塞）· `greenlight`（放行请求）· `plan-ready`（计划待评审）· `decisions`（决策记录）· `smoke`（人工 smoke 手册）。
 例：`toAgent/toImpler/from-eve-42-handoff.md`、`toHuman/toUser/from-eve-42-greenlight.md`。
 
@@ -37,7 +37,7 @@ task: <L2/L3 task 目录>
 task_slug: <task.json.name>
 multica_issue: <task.json.meta.multica_issue，如有>
 created: <YYYY-MM-DD>
-created_in: <来源角色/session>
+created_in: <来源 agent_id；role-level 信才写来源角色/session>
 ---
 ```
 - 无 frontmatter 又无单一明确收件人的信 = 畸形。
