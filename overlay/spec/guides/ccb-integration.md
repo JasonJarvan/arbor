@@ -19,6 +19,21 @@
 - **级间交办 = CCB `ask <agent>`**：结果**自动回投**发起方对话轮（`CCB_REPLY from=... status=completed`），**不需人带话**。
 - 多实例：agent 名唯一、role 可复用 → 1 RootOrche + N SubOrche + M Impler（`[windows]` 配或 `ccb agent add`；`ccb loop capacity` 按 role 伸缩）。
 
+## Task-scoped agent identity
+
+- `.ccb/ccb.config` 的唯一 static agent 应是 `rootorc`。L2 Impler、L3 SubOrche 和 Reviewer 都按 task 生命周期创建并 release；不预留闲置 pane。
+- 每个 task 的 canonical `slug_id` 是 Trellis task 的 `task.json.name`（安全 slug），不是人类可读 `title`，也不是带日期的 task 目录名。
+- 派出 agent 时定义 `agent_id = <slug_id>--<role_key>`，例如 `feature-auth--impler`、`feature-auth--reviewer`。对同一个 agent，CCB `agent_name`/`ccb ask` target、CCB window 名、Claude Code 会话名（启动后 `/rename <agent_id>`）、sendbox 收件目录 `toAgent/<agent_id>/` 和 handoff frontmatter 的 `agent_id` 必须精确一致。
+- 后缀满足 CCB 的全项目唯一性：仅串行运行一个 agent 时可复用裸 `slug_id`；Impler 与 Reviewer 可能并存时必须使用角色后缀。`role_key` 取 `impler`、`reviewer`、`suborc`；frontmatter 仍保留规范化 `role`，CCB Role Pack 仍负责领域能力。
+- 不强行统一 CCB `job_id`/`message_id`、Claude 内部 session UUID、runtime/worktree 路径、Trellis task 目录、Git branch 或 issue ID。这些必须在 handoff frontmatter（`task_slug`、`agent_id`、`task`、`multica_issue`）和 Dashboard 关联记录。
+
+### 创建与释放
+
+1. 如需 Role Pack，先安装：`ccb roles install <role-id>`。
+2. 创建 agent：`ccb agent add <agent_id>:claude --role <role-id> --window <agent_id> --hidden --json`。
+3. 进入 Claude Code 后立即 `/rename <agent_id>`，读取 `toAgent/<agent_id>/` 的 handoff。
+4. 完成 durable handoff、归档 task 并确认无 queued work 后：`ccb agent release <agent_id> --idle-only --json`。
+
 ## CCB 原生 Role vs L1–L4（两个正交轴，别混）
 
 - **L1–L4 = 编排层级/权限轴（纵向）**：agent 在指挥链的**位置**——谁派谁、谁对 human、谁跑 TDD、谁过 HITL。定义**协作协议 + 跑哪些 steps**。是本 harness（CodeTeam 方法论）的约定。
@@ -47,6 +62,19 @@
 - **一 agent 一窗（≈tab）**：每个 agent 单独一个 `[windows]` 条目；切换 `Ctrl-b n/p/0-9`、`Ctrl-b z` 全屏。
 - ⚠️ 改布局后 **`ccb kill && ccb` 或 `ccb -n`** 才重建窗口（普通重启只 reattach 旧会话）。
 - CCB 用**私有 tmux**（`.ccb/ccbd/tmux.sock`），不碰系统级终端复用器；但 CCB **硬依赖 tmux**，不可替换为其它复用器。
+
+### 固定的本地 Config UI 端点（可选）
+
+`ccb config ui` 默认每次启动会生成新 token。若需要稳定的项目本地端点，可从 `overlay/ccb-templates/` 复制 `config-ui.py`、`config-ui.json`，并将 `config-ui.service.example` 复制为 `<REPO_ROOT>/.ccb/config-ui.service`；替换 service 文件中的 `<REPO_ROOT>`、`<CCB_BIN_DIR>`、`<project>`，再执行：
+
+```bash
+systemctl --user link <REPO_ROOT>/.ccb/config-ui.service
+systemctl --user enable --now config-ui.service
+```
+
+服务只监听 `127.0.0.1`，首启将 owner-only token 写入 `.ccb/config-ui.token`；token 不应提交到版本控制，也不应写入 `ccb.config` 或 `config-ui.json`。用 `python3 .ccb/config-ui.py --check` 验证配置，怀疑泄露时用 `python3 .ccb/config-ui.py --rotate-token` 作废旧 token。
+
+> CCB Sidebar 的“打开 Config UI”是 CCB 原生入口，当前没有项目级重定向钩子；它仍会运行 `ccb config ui` 并产生临时随机端口/token。固定服务应直接访问其固定端口，不能把该 Sidebar 按钮当作固定入口。
 
 ## 安全与稳定（融入前必读）
 - **权限模型（安全底线）**：默认 `ccb` 疑似开 CLI 自动放行（`ccb -s` = 关闭该 override）。**用 CCB 跑会改代码的 Impler 于真实仓前，必须先确认放行范围 / 用 `-s`**——否则 agent 可能自动放行写操作。

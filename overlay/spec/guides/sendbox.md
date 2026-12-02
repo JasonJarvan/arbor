@@ -5,19 +5,21 @@
 ## 目录结构（`toAgent/` + `toHuman/`）
 ```
 .work_context/sendbox/
-  toAgent/          # 收件人是 agent 角色
+  toAgent/          # 收件人是角色或 task-scoped agent
     toRootOrche/
     toSubOrche/
     toImpler/
+    <agent_id>/     # task-scoped agent；例如 feature-auth--impler/
   toHuman/          # 收件人是人
     toUser/
     toTestTeam/
 ```
-- `<Role>`/`<Receiver>` 是**角色/职能**，非 session 名（session 短命、角色不）。
+- `toRootOrche/`、`toSubOrche/`、`toImpler/` 是**角色/职能**收件箱，非 session 名。
+- 派给 task-scoped dynamic agent 时，必须用 `toAgent/<agent_id>/`。`slug_id = task.json.name`，`agent_id = <slug_id>--<role_key>`，并与 CCB `agent_name`、Claude `/rename` 会话名完全一致。若保证一个任务同一时间只有一个 agent，才可将 `agent_id` 简化为裸 `slug_id`；不要使用易变的 job/session UUID。
 - 都在 `.work_context/`（git-ignored → 本地；副仓 `hgit` 记历史）。
 
 ## 信命名规范
-`from-<task>-<type>.md` —— `<task>` = 来源 L2/L3 task 的 slug；`<type>` ∈
+`from-<task>-<type>.md` —— `<task>` = 来源 L2/L3 task 的 `task.json.name`（即 `slug_id`）；`<type>` ∈
 `handoff`（派活）· `done`（交付回报）· `ack`（确认）· `blocker`（阻塞）· `greenlight`（放行请求）· `plan-ready`（计划待评审）· `decisions`（决策记录）· `smoke`（人工 smoke 手册）。
 例：`toAgent/toImpler/from-eve-42-handoff.md`、`toHuman/toUser/from-eve-42-greenlight.md`。
 
@@ -26,14 +28,16 @@
 ```yaml
 ---
 recipients:
-  - role: <Impler|SubOrche|RootOrche|User|TestTeam>
+  - agent_id: <task.json.name--role_key，仅 task-scoped agent 时必填>
+    role: <Impler|SubOrche|RootOrche|Reviewer|User|TestTeam>
     purpose: <为何读这封>
     lifecycle: <终止条件，如 "L2 started" / "signed off">
 on_lifecycle_end: burn | archive | wimtb   # wimtb=蒸馏进对应 Multica issue 后 rm
 task: <L2/L3 task 目录>
+task_slug: <task.json.name>
 multica_issue: <task.json.meta.multica_issue，如有>
 created: <YYYY-MM-DD>
-created_in: <来源角色/session>
+created_in: <来源 agent_id；role-level 信才写来源角色/session>
 ---
 ```
 - 无 frontmatter 又无单一明确收件人的信 = 畸形。
